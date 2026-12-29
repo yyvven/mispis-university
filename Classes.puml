@@ -1,0 +1,42 @@
+@startuml
+!pragma layout smetana
+skinparam classAttributeIconSize 0
+class StaffWindow {
+  -university : University
+  -frame : JFrame
+  -output : JTextArea
+  ~StaffWindow(University)
+  -input(String) : String
+  ~execute(int) : void
+  ~showWindow() : void
+}
+class University {
+  -staff : Map<String, Staff>
+  +University()
+  {static} ~required(String) : String
+  ~register(String, String, Position) : void
+  ~find(String) : Staff
+  ~assignCourse(String, String, int) : void
+  ~addPublication(String, String) : void
+  ~report() : String
+  {static} +main(String[]) : void
+}
+class Staff {
+  -name : String
+  -position : Position
+  -courses : Map<String, Integer>
+  -publications : Set<String>
+  ~Staff(String, Position)
+  ~hours() : int
+  ~assign(String, int) : void
+  ~publish(String) : void
+  ~card() : String
+}
+enum Position {
+  LECTURER
+  RESEARCHER
+}
+StaffWindow --> "1" University
+University "1" *-- "0..*" Staff : staff
+Staff --> "1" Position
+@enduml

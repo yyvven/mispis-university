@@ -1,0 +1,19 @@
+@startuml
+!pragma layout smetana
+left to right direction
+actor "Заведующий кафедрой" as Head
+actor "Сотрудник кафедры" as Member
+rectangle "Университетская информационная система" {
+  usecase "Зарегистрировать сотрудника" as Register
+  usecase "Назначить дисциплину" as Assign
+  usecase "Сформировать отчёт кафедры" as Report
+  usecase "Открыть карточку сотрудника" as Card
+  usecase "Учесть публикацию" as Publish
+}
+Head -- Register
+Head -- Assign
+Head -- Report
+Head -- Card
+Member -- Card
+Member -- Publish
+@enduml
