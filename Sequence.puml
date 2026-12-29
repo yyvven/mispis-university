@@ -1,40 +1,26 @@
 @startuml
-title Назначить дисциплину
-actor "Заведующий кафедрой" as H
-boundary "window : StaffWindow" as W
-control "university : University" as U
-entity "teacher : Staff" as S
-H -> W : execute(1)
-W -> W : input("Табельный номер")
-W -> W : input("Дисциплина")
-W -> W : input("Часы за учебный год")
-W -> U : assignCourse("101", "Алгоритмы", 36)
-U -> U : find("101")
-alt Сотрудник найден
-  U -> S : assign("Алгоритмы", 36)
-  alt Преподаватель, название заполнено и часы положительны
-    S -> S : hours()
-    alt Лимит соблюдён и дисциплина новая
-      S --> U : назначено
-      U --> W : успешно
-      W -> U : find("101")
-      U --> W : teacher
-      W -> S : card()
-      S -> S : hours()
-      S --> W : текст карточки
-      W --> H : обновлённая карточка
-    else Превышение лимита или повтор
-      S --> U : IllegalArgumentException
-      U --> W : IllegalArgumentException
-      W --> H : сообщение об ошибке
-    end
-  else Некорректное назначение
-    S --> U : IllegalArgumentException
-    U --> W : IllegalArgumentException
-    W --> H : сообщение об ошибке
+title Добавить участника
+actor "Руководитель проекта" as H
+participant "u : University" as U
+participant "p : Project" as P
+H -> U : execute(7, "Добавить участника", output)
+U -> U : input(title, prompts[7])
+U -> U : participate(102, "Анализ графов", 36)
+U -> U : researcher(102)
+alt Сотрудник или проект не найден
+  U --> H : сообщение об ошибке
+else Данные найдены
+  U -> P : add(member, 36)
+  alt Сотрудник уже участвует
+    P --> U : IllegalArgumentException
+    U --> H : отказ без изменения проекта
+  else Новый участник
+    create participant "item : Participation" as T
+    P -> T : Participation(member, p, 36)
+    T --> P : объект участия
+    P --> U : участник добавлен
+    U -> U : report()
+    U --> H : сводка с часами участника
   end
-else Номер не найден
-  U --> W : IllegalArgumentException
-  W --> H : сообщение об ошибке
 end
 @enduml

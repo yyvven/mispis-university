@@ -1,42 +1,102 @@
 @startuml
 !pragma layout smetana
 skinparam classAttributeIconSize 0
-class StaffWindow {
-  -university : University
-  -frame : JFrame
-  -output : JTextArea
-  ~StaffWindow(University)
-  -input(String) : String
-  ~execute(int) : void
-  ~showWindow() : void
-}
 class University {
-  -staff : Map<String, Staff>
-  +University()
-  {static} ~required(String) : String
-  ~register(String, String, Position) : void
-  ~find(String) : Staff
-  ~assignCourse(String, String, int) : void
-  ~addPublication(String, String) : void
-  ~report() : String
-  {static} +main(String[]) : void
+  ~final String name
+  ~final Map<String, Faculty> faculties
+  ~final Map<Integer, Employee> employees
+  ~final Map<Integer, Course> courses
+  ~final Map<String, Project> projects
+  ~University(String)
+  {static} ~String text(String)
+  {static} ~void check(boolean, String)
+  ~int employeeCount()
+  ~void addFaculty(String, String, String, int, String, String, String)
+  ~Faculty faculty(String)
+  ~void addInstitute(String, String, String, int)
+  ~ResearchAssociate researcher(int)
+  ~void register(String, String, int, String, String, String, int)
+  ~void attach(int, String, String)
+  ~void newCourse(int, String, float, int)
+  ~void teachCourse(int, Course)
+  ~void assign(int, int)
+  ~void newProject(String, LocalDate, LocalDate, int, int)
+  ~void participate(int, String, int)
+  ~String report()
+  {static} ~University demo()
+  ~String[] input(String, String)
+  ~void execute(int, String, JTextArea)
+  ~void showWindow()
+  {static} +void main(String[])
 }
-class Staff {
-  -name : String
-  -position : Position
-  -courses : Map<String, Integer>
-  -publications : Set<String>
-  ~Staff(String, Position)
-  ~hours() : int
-  ~assign(String, int) : void
-  ~publish(String) : void
-  ~card() : String
+abstract class Employee {
+  ~final int ssNo
+  ~final String name
+  ~final String email
+  {static} ~int counter
+  ~Employee(int, String, String)
+  ~Employee(Employee)
 }
-enum Position {
-  LECTURER
-  RESEARCHER
+class AdministrativeEmployee {
+  ~AdministrativeEmployee(int, String, String)
 }
-StaffWindow --> "1" University
-University "1" *-- "0..*" Staff : staff
-Staff --> "1" Position
+class ResearchAssociate {
+  ~final String fieldOfStudy
+  ~final Set<Institute> institutes
+  ~ResearchAssociate(int, String, String, String, Institute)
+  ~ResearchAssociate(ResearchAssociate)
+  ~void attach(Institute)
+}
+class Lecturer {
+  ~final Set<Course> courses
+  ~Lecturer(int, String, String, String, Institute, Course)
+  ~Lecturer(ResearchAssociate, Course)
+  ~void teach(Course)
+}
+class Faculty {
+  ~final String name
+  ~Employee dean
+  ~final Map<String, Institute> institutes
+  ~Faculty(String, Employee, Institute)
+  ~Institute institute(String)
+}
+class Institute {
+  ~final String name
+  ~final String address
+  ~final Set<ResearchAssociate> staff
+  ~Institute(String, String)
+}
+class Course {
+  ~final int id
+  ~final String name
+  ~final float hours
+  ~final Set<Lecturer> lecturers
+  ~Course(int, String, float)
+}
+class Project {
+  ~final String name
+  ~final LocalDate start
+  ~final LocalDate end
+  ~final Map<ResearchAssociate, Participation> team
+  ~Project(String, LocalDate, LocalDate)
+  ~void add(ResearchAssociate, int)
+  ~void replace(ResearchAssociate, ResearchAssociate)
+}
+class Participation {
+  ~final ResearchAssociate researcher
+  ~final Project project
+  ~final int hours
+  ~Participation(ResearchAssociate, Project, int)
+}
+University "1" *-- "1..*" Faculty
+University "1" o-- "1..*" Employee
+Faculty "1" *-- "1..*" Institute
+Employee "1" -- "0..1" Faculty : dean
+Employee <|-- ResearchAssociate
+Employee <|-- AdministrativeEmployee
+ResearchAssociate <|-- Lecturer
+Institute "1..*" o-- "1..*" ResearchAssociate
+Lecturer "1..*" -- "1..*" Course : teaches
+ResearchAssociate "1" -- "0..*" Participation
+Project "1" -- "1..*" Participation
 @enduml

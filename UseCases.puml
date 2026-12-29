@@ -1,19 +1,29 @@
 @startuml
 !pragma layout smetana
 left to right direction
-actor "Заведующий кафедрой" as Head
-actor "Сотрудник кафедры" as Member
+actor "Сотрудник деканата" as D
+actor "Заведующий кафедрой" as H
+actor "Руководитель проекта" as P
 rectangle "Университетская информационная система" {
-  usecase "Зарегистрировать сотрудника" as Register
-  usecase "Назначить дисциплину" as Assign
-  usecase "Сформировать отчёт кафедры" as Report
-  usecase "Открыть карточку сотрудника" as Card
-  usecase "Учесть публикацию" as Publish
+  usecase "Создать факультет" as F
+  usecase "Добавить кафедру" as I
+  usecase "Принять сотрудника" as E
+  usecase "Прикрепить к кафедре" as A
+  usecase "Открыть курс" as C
+  usecase "Назначить преподавателя" as L
+  usecase "Сводка университета" as R
+  usecase "Создать проект" as N
+  usecase "Добавить участника" as T
 }
-Head -- Register
-Head -- Assign
-Head -- Report
-Head -- Card
-Member -- Card
-Member -- Publish
+D -- F
+D -- I
+D -- E
+D -- R
+H -- A
+H -- C
+H -- L
+H -- R
+P -- R
+P -- N
+P -- T
 @enduml

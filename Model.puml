@@ -1,0 +1,64 @@
+@startuml
+!pragma layout smetana
+skinparam classAttributeIconSize 0
+class University {
+  ~final String name
+  ~final Map<String,Faculty> faculties
+  ~final Map<Integer,Employee> employees
+  ~final Map<Integer,Course> courses
+  ~final Map<String,Project> projects
+}
+abstract class Employee {
+  ~final int ssNo
+  ~final String name
+  ~final String email
+  {static} ~int counter
+}
+class AdministrativeEmployee {
+}
+class ResearchAssociate {
+  ~final String fieldOfStudy
+  ~final Set<Institute> institutes
+}
+class Lecturer {
+  ~final Set<Course> courses
+}
+class Faculty {
+  ~final String name
+  ~Employee dean
+  ~final Map<String,Institute> institutes
+}
+class Institute {
+  ~final String name
+  ~final String address
+  ~final Set<ResearchAssociate> staff
+}
+class Course {
+  ~final int id
+  ~final String name
+  ~final float hours
+  ~final Set<Lecturer> lecturers
+}
+class Project {
+  ~final String name
+  ~final LocalDate start
+  ~final LocalDate end
+  ~final Map<ResearchAssociate,Participation> team
+}
+class Participation {
+  ~final ResearchAssociate researcher
+  ~final Project project
+  ~final int hours
+}
+University "1" *-- "1..*" Faculty
+University "1" o-- "1..*" Employee
+Faculty "1" *-- "1..*" Institute
+Employee "1" -- "0..1" Faculty : dean
+Employee <|-- ResearchAssociate
+Employee <|-- AdministrativeEmployee
+ResearchAssociate <|-- Lecturer
+Institute "1..*" o-- "1..*" ResearchAssociate
+Lecturer "1..*" -- "1..*" Course : teaches
+ResearchAssociate "1" -- "0..*" Participation
+Project "1" -- "1..*" Participation
+@enduml

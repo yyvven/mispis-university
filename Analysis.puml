@@ -1,0 +1,20 @@
+@startuml
+title Университетская информационная система
+legend
+<color:red>Классы</color>     <color:green>Атрибуты</color>
+
+<color:red>Университет</color> состоит из <color:red>факультетов</color>, которые разделены на <color:red>кафедры</color>.
+Каждая кафедра и факультет имеют <color:green>название</color>. Для каждой кафедры известен <color:green>адрес</color>.
+Декан факультета — <color:red>сотрудник</color> университета. Декан обозначает роль сотрудника.
+Известно <color:green>общее число сотрудников</color>. Сотрудники имеют <color:green>социальный код</color>, <color:green>имя</color> и <color:green>электронный адрес</color>.
+Различают <color:red>научный</color> и <color:red>административный персонал</color>.
+
+Каждый <color:red>научный сотрудник</color> прикреплён хотя бы к одной кафедре.
+Для него известна <color:green>область исследований</color>. Сотрудник может работать в <color:red>проектах</color>.
+Для <color:red>участия</color> в проекте задаётся <color:green>количество часов</color>.
+У проекта есть <color:green>название</color>, <color:green>дата начала</color> и <color:green>дата окончания</color>.
+
+Научные сотрудники, ведущие <color:red>курсы</color>, называются <color:red>преподавателями</color>.
+У курса есть <color:green>уникальный номер</color>, <color:green>название</color> и <color:green>количество часов в неделю</color>.
+endlegend
+@enduml
